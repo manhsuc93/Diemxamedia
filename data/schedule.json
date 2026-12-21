@@ -1,0 +1,64 @@
+{
+  "weekday": [
+    {
+      "time": "05:00 sáng",
+      "weekday": "Trong tuần",
+      "location": "Nhà thờ giáo họ, nhà xứ"
+    },
+    {
+      "time": "19:00",
+      "weekday": "Thứ 2",
+      "location": "Họ An Cầu"
+    },
+    {
+      "time": "19:00",
+      "weekday": "Thứ 3",
+      "location": "Họ Điềm Xá"
+    },
+    {
+      "time": "19:00",
+      "weekday": "Thứ 4",
+      "location": "Họ Mai Xá"
+    },
+    {
+      "time": "19:00",
+      "weekday": "Thứ 5",
+      "location": "Họ nhà xứ"
+    }
+  ],
+  "sunday_main": [
+    {
+      "time": "19:00",
+      "weekday": "Thứ 7",
+      "location": "Nhà thờ Võng Phan"
+    },
+    {
+      "time": "05:00",
+      "weekday": "Chúa Nhật",
+      "location": "Nhà thờ Võng Phan"
+    },
+    {
+      "time": "16:00",
+      "weekday": "Chúa Nhật",
+      "location": "Nhà thờ Võng Phan"
+    }
+  ],
+  "sunday_groups": [
+    {
+      "week": "Tuần 1",
+      "time": "19:00",
+      "location": "Họ An Cầu"
+    },
+    {
+      "week": "Tuần 2",
+      "time": "19:00",
+      "location": "Họ Điềm Xá"
+    },
+    {
+      "week": "Tuần 3",
+      "time": "19:00",
+      "location": "Họ Mai Xá"
+    }
+  ],
+  "note": "Giờ lễ có thể thay đổi theo thông báo của giáo xứ."
+}
