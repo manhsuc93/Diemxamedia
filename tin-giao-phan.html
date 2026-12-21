@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102d24"><title>Tin Giáo phận | Điềm Xá Media</title><link rel="stylesheet" href="assets/style.css"></head><body><div class="topbar">HIỆP THÔNG · KẾT NỐI · LOAN BÁO TIN MỪNG</div>
+<header><div class="navwrap"><a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo Điềm Xá Media"><span><strong>ĐIỀM XÁ MEDIA</strong><small>TRUYỀN THÔNG & ĐỜI SỐNG ĐỨC TIN</small></span></a><nav><a href="index.html">Trang chủ</a><a href="gio-le.html">Giờ lễ</a><a href="tin-mung.html">Tin Mừng</a><a href="tin-giao-xu.html">Tin giáo xứ</a><a href="tin-giao-phan.html">Tin giáo phận</a><a href="tin-hoi-thanh.html">Hội Thánh</a></nav></div></header><main><div class="kicker">Giáo phận Thái Bình</div><h2>Tin Giáo phận mới nhất</h2><p>Tin bài được đồng bộ tự động theo lịch từ website Giáo phận. Nhấn “Đọc bài gốc” để xem toàn văn và hình ảnh tại nguồn.</p><div id="dioceseFeed" class="feed"><div class="status">Đang tải tin mới…</div></div><p style="margin-top:18px"><a class="btn dark" href="https://www.giaophanthaibinh.net/" target="_blank" rel="noopener">Mở website Giáo phận ↗</a></p></main><footer><img src="assets/logo.png" alt="Logo Điềm Xá Media"><h3>ĐIỀM XÁ MEDIA</h3><p>Hiệp thông – Kết nối – Loan báo Tin Mừng</p></footer><div class="mobilebar"><a href="index.html"><span>⌂</span>Trang chủ</a><a href="gio-le.html"><span>⛪</span>Giờ lễ</a><a href="tin-mung.html"><span>📖</span>Tin Mừng</a><a href="tin-giao-phan.html"><span>📰</span>Giáo phận</a><a href="tin-hoi-thanh.html"><span>🌍</span>Hội Thánh</a></div><script>
+async function loadFeed(kind, target){
+ const box=document.getElementById(target); if(!box)return;
+ try{
+  const res=await fetch('data/news.json?ts='+Date.now()); if(!res.ok)throw new Error('Chưa tải được dữ liệu');
+  const data=await res.json(); const items=data[kind]||[];
+  if(!items.length){box.innerHTML='<div class="status">Chưa có bài viết được đồng bộ. Bạn có thể mở nguồn chính thức bên dưới.</div>';return;}
+  box.innerHTML=items.map(x=>`<article class="feed-item"><div class="meta">${x.date||'Tin mới'} · ${x.source||''}</div><h3>${escapeHtml(x.title||'Tin mới')}</h3><p>${escapeHtml(x.summary||'')}</p><a href="${x.url}" target="_blank" rel="noopener">Đọc bài gốc tại nguồn ↗</a></article>`).join('');
+ }catch(e){box.innerHTML='<div class="status">Không thể tải dữ liệu lúc này. Vui lòng thử tải lại trang hoặc mở nguồn chính thức.</div>';}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script><script>loadFeed('diocese','dioceseFeed');</script></body></html>
